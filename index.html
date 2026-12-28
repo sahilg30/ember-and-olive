@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ember &amp; Olive — Wood-Fired Kitchen &amp; Interactive Menu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css?v=2" />
+</head>
+<body>
+  <!-- Top Navigation -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Ember &amp; Olive Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="26" height="26" fill="none">
+            <circle cx="14" cy="14" r="12.5" stroke="currentColor" stroke-width="1.5" />
+            <path d="M14 6.5c2.2 3.4 4.5 5.4 4.5 8.8a4.5 4.5 0 0 1-9 0c0-3.4 2.3-5.4 4.5-8.8Z" fill="currentColor" opacity="0.9" />
+            <path d="M14 11.5c1.1 1.7 2.2 2.7 2.2 4.3a2.2 2.2 0 0 1-4.4 0c0-1.6 1.1-2.6 2.2-4.3Z" fill="#FBF7F0" />
+          </svg>
+        </span>
+        <span class="brand-text">Ember &amp; Olive</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#menu">Menu</a>
+        <a href="#story">Our Story</a>
+        <a href="#visit">Visit &amp; Hours</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn btn-ghost btn-sm hide-mobile" id="openReserveBtn" type="button">
+          Reserve
+        </button>
+        <button class="tray-trigger" id="openTrayBtn" type="button" aria-label="Open tasting tray">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+            <path d="M3 6h18" />
+            <path d="M16 10a4 4 0 0 1-8 0" />
+          </svg>
+          <span class="tray-label hide-mobile">Tray</span>
+          <span class="tray-badge" id="trayCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" aria-label="Welcome to Ember &amp; Olive">
+      <div class="hero-media">
+        <img src="images/hero.jpg" alt="Warm sunlit Mediterranean table with wood-fired dishes and candlelight" class="hero-img" />
+        <div class="hero-scrim" aria-hidden="true"></div>
+      </div>
+
+      <div class="container hero-content">
+        <div class="hero-eyebrow">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Seasonal Wood-Fired Kitchen · Open Tue–Sun, 5–11 PM</span>
+        </div>
+        <h1 class="hero-title">
+          Coastal warmth,<br />
+          <em>kissed by oak fire.</em>
+        </h1>
+        <p class="hero-subtitle">
+          Handmade pastas, bright Levantine spices, and line-caught seafood crafted to share.
+          Explore our full interactive menu, filter by dietary preference, and build your tasting tray.
+        </p>
+        <div class="hero-cta-row">
+          <a href="#menu" class="btn btn-primary">
+            Explore the Menu
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10 4v12M5 11l5 5 5-5" />
+            </svg>
+          </a>
+          <button class="btn btn-light-outline" id="heroReserveBtn" type="button">
+            Reserve a Table
+          </button>
+        </div>
+        <div class="hero-metrics" aria-label="Kitchen highlights">
+          <div class="metric">
+            <strong>12</strong>
+            <span>Signature dishes</span>
+          </div>
+          <div class="metric-divider" aria-hidden="true"></div>
+          <div class="metric">
+            <strong>100%</strong>
+            <span>Made from scratch</span>
+          </div>
+          <div class="metric-divider" aria-hidden="true"></div>
+          <div class="metric">
+            <strong>850°F</strong>
+            <span>Oak-fired hearth</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Menu Section -->
+    <section class="menu-section" id="menu" aria-labelledby="menuHeading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">Interactive Menu</p>
+            <h2 class="section-title" id="menuHeading">Crafted for the table</h2>
+          </div>
+          <p class="section-lead">
+            Click any dish for ingredients, wine pairings, spice profile, and custom options.
+          </p>
+        </div>
+
+        <!-- Sticky Controls Toolbar -->
+        <div class="menu-controls" id="menuControls">
+          <!-- Category Tabs -->
+          <div class="category-tabs" role="tablist" aria-label="Menu categories" id="categoryTabs">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Search, Sort & View Controls -->
+          <div class="utility-bar">
+            <div class="search-wrap">
+              <svg class="search-icon" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="9" cy="9" r="6" />
+                <path d="M17 17l-3.6-3.6" />
+              </svg>
+              <input
+                type="search"
+                id="searchInput"
+                class="search-input"
+                placeholder="Search dishes, ingredients (e.g. saffron, fig, lamb)…"
+                aria-label="Search menu dishes and ingredients"
+              />
+              <button class="search-clear" id="clearSearchBtn" type="button" aria-label="Clear search" hidden>&times;</button>
+            </div>
+
+            <div class="utility-right">
+              <label class="sort-wrap" for="sortSelect">
+                <span class="sr-only">Sort dishes</span>
+                <select id="sortSelect" class="sort-select">
+                  <option value="featured">Sort: Chef's Order</option>
+                  <option value="price-asc">Price: Low to High</option>
+                  <option value="price-desc">Price: High to Low</option>
+                  <option value="spice-desc">Spice: Warmest First</option>
+                  <option value="prep-asc">Prep Time: Fastest</option>
+                </select>
+              </label>
+
+              <div class="view-toggle" role="group" aria-label="Menu layout view">
+                <button class="view-btn is-active" type="button" data-view="grid" aria-pressed="true" title="Card grid view">
+                  <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                    <rect x="3" y="3" width="6" height="6" rx="1.2" />
+                    <rect x="11" y="3" width="6" height="6" rx="1.2" />
+                    <rect x="3" y="11" width="6" height="6" rx="1.2" />
+                    <rect x="11" y="11" width="6" height="6" rx="1.2" />
+                  </svg>
+                </button>
+                <button class="view-btn" type="button" data-view="list" aria-pressed="false" title="Compact list view">
+                  <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+                    <path d="M4 5h12M4 10h12M4 15h12" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dietary & Tag Filter Chips -->
+          <div class="filter-row">
+            <div class="filter-chips" id="filterChips" role="group" aria-label="Filter dishes by dietary preference or tag">
+              <button class="chip" type="button" data-filter="chef" aria-pressed="false">
+                <span class="chip-dot chip-dot-gold" aria-hidden="true"></span>
+                Chef's Pick
+              </button>
+              <button class="chip" type="button" data-filter="V" aria-pressed="false">Vegetarian (V)</button>
+              <button class="chip" type="button" data-filter="VG" aria-pressed="false">Vegan (VG)</button>
+              <button class="chip" type="button" data-filter="GF" aria-pressed="false">Gluten-Free (GF)</button>
+              <button class="chip" type="button" data-filter="spicy" aria-pressed="false">
+                <span aria-hidden="true">🌶</span> Spicy
+              </button>
+              <button class="chip" type="button" data-filter="saved" aria-pressed="false">
+                <span class="chip-heart" aria-hidden="true">♥</span> Saved <span class="chip-count" id="savedCount">0</span>
+              </button>
+            </div>
+            <button class="reset-filters-btn" id="resetFiltersBtn" type="button" hidden>
+              Clear filters
+            </button>
+          </div>
+        </div>
+
+        <!-- Results Status Bar -->
+        <div class="results-bar">
+          <p class="results-summary" id="resultsSummary" aria-live="polite"></p>
+          <p class="results-legend">
+            <span class="legend-pill">V</span> Vegetarian
+            <span class="legend-pill">VG</span> Vegan
+            <span class="legend-pill">GF</span> Gluten-Free
+          </p>
+        </div>
+
+        <!-- Menu Grid / List Container -->
+        <div class="menu-grid" id="menuGrid" aria-live="polite">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="emptyState" hidden>
+          <div class="empty-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M21 21l-4.3-4.3" />
+              <path d="M8.5 11h5" />
+            </svg>
+          </div>
+          <h3>No dishes match your filters</h3>
+          <p>Try removing a dietary tag or searching for another ingredient like “lemon”, “feta”, or “mushroom”.</p>
+          <button class="btn btn-primary btn-sm" id="emptyResetBtn" type="button">Show all dishes</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Story Strip -->
+    <section class="story-section" id="story" aria-labelledby="storyHeading">
+      <div class="container story-grid">
+        <div class="story-copy">
+          <p class="section-kicker">Our Kitchen</p>
+          <h2 class="section-title" id="storyHeading">Fire, olive oil &amp; patience</h2>
+          <p>
+            Every evening at Ember &amp; Olive begins at dawn with slow-fermented sourdough,
+            cold-pressed Sicilian olive oil, and herbs cut straight from our courtyard planters.
+            Our open hearth burns seasoned white oak so every plate arrives lightly blistered,
+            aromatic, and bright with citrus.
+          </p>
+          <div class="story-highlights">
+            <div>
+              <strong>Direct-Trade Producers</strong>
+              <span>Heirloom grains, raw wildflower honey, and coastal sea salt.</span>
+            </div>
+            <div>
+              <strong>Low-Intervention Bar</strong>
+              <span>Botanical spritzes, Mediterranean amari, and smoked spirits.</span>
+            </div>
+          </div>
+        </div>
+        <div class="story-visual">
+          <img src="images/wood-fired-branzino.jpg" alt="Whole wood-fired branzino with charred lemon and herbs" class="story-img" />
+          <div class="story-caption-card">
+            <span class="caption-kicker">Tonight from the hearth</span>
+            <strong>Wood-Fired Whole Branzino</strong>
+            <button class="text-link" id="viewBranzinoBtn" type="button">View dish &amp; pairing →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visit & Hours Section -->
+    <section class="visit-section" id="visit" aria-labelledby="visitHeading">
+      <div class="container visit-card">
+        <div class="visit-col">
+          <p class="section-kicker">Visit Us</p>
+          <h2 class="section-title" id="visitHeading">Pull up a chair</h2>
+          <p class="visit-addr">214 Alder Lane, West End<br />Walk-ins always welcome at the marble bar.</p>
+          <button class="btn btn-primary btn-sm" id="visitReserveBtn" type="button">Book a Table</button>
+        </div>
+        <div class="visit-col visit-hours">
+          <h3>Hours</h3>
+          <ul>
+            <li><span>Tuesday – Thursday</span><strong>5:00 PM – 10:00 PM</strong></li>
+            <li><span>Friday – Saturday</span><strong>5:00 PM – 11:30 PM</strong></li>
+            <li><span>Sunday</span><strong>4:00 PM – 9:30 PM</strong></li>
+            <li><span>Monday</span><strong>Closed for prep</strong></li>
+          </ul>
+        </div>
+        <div class="visit-col visit-contact">
+          <h3>Contact</h3>
+          <ul>
+            <li><span>Reservations</span><strong>(503) 555-0194</strong></li>
+            <li><span>Private Dining</span><strong>hello@emberandolive.com</strong></li>
+            <li><span>Dietary Notes</span><strong>Allergen guide in every dish</strong></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-brand">Ember &amp; Olive</span>
+      <span class="footer-note">Sample interactive restaurant menu · Crafted with seasonal flair</span>
+      <a href="#top" class="footer-top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Dish Detail Modal -->
+  <div class="modal-backdrop" id="dishModalBackdrop" hidden>
+    <div class="dish-modal" role="dialog" aria-modal="true" aria-labelledby="modalDishTitle" id="dishModal">
+      <button class="icon-close modal-close" id="closeDishModalBtn" type="button" aria-label="Close dish details">&times;</button>
+      <div class="modal-grid">
+        <div class="modal-media">
+          <img id="modalDishImg" src="" alt="" />
+          <button class="fav-btn modal-fav-btn" id="modalFavBtn" type="button" aria-label="Save dish">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round">
+              <path d="M12 20.4s-7.5-4.7-9.6-9.1C.7 7.6 3.1 4 6.8 4c2.1 0 3.7 1.1 5.2 2.8C13.5 5.1 15.1 4 17.2 4c3.7 0 6.1 3.6 4.4 7.3-2.1 4.4-9.6 9.1-9.6 9.1Z" />
+            </svg>
+          </button>
+          <div class="modal-badges" id="modalBadges"></div>
+        </div>
+
+        <div class="modal-body">
+          <p class="modal-category" id="modalCategory"></p>
+          <div class="modal-title-row">
+            <h3 id="modalDishTitle"></h3>
+            <span class="modal-price" id="modalDishPrice"></span>
+          </div>
+          <p class="modal-desc" id="modalDishDesc"></p>
+          <p class="modal-story" id="modalDishStory"></p>
+
+          <!-- Meta strip -->
+          <div class="modal-meta-grid">
+            <div class="meta-box">
+              <span class="meta-label">Prep Time</span>
+              <strong id="modalPrep"></strong>
+            </div>
+            <div class="meta-box">
+              <span class="meta-label">Energy</span>
+              <strong id="modalCalories"></strong>
+            </div>
+            <div class="meta-box">
+              <span class="meta-label">Spice Level</span>
+              <strong id="modalSpice" class="spice-meter"></strong>
+            </div>
+          </div>
+
+          <!-- Ingredients -->
+          <div class="modal-block">
+            <h4>Key Ingredients</h4>
+            <div class="ingredient-list" id="modalIngredients"></div>
+          </div>
+
+          <!-- Allergens -->
+          <p class="allergen-note" id="modalAllergens"></p>
+
+          <!-- Customizations -->
+          <div class="modal-block" id="modalOptionsBlock" hidden>
+            <h4 id="modalOptionsTitle">Customize</h4>
+            <div class="option-list" id="modalOptions"></div>
+          </div>
+
+          <!-- Special note -->
+          <div class="modal-block">
+            <label class="note-label" for="modalNoteInput">Kitchen note <span>(optional)</span></label>
+            <input
+              type="text"
+              id="modalNoteInput"
+              class="note-input"
+              placeholder="e.g. No cilantro, sauce on the side…"
+              maxlength="120"
+            />
+          </div>
+
+          <!-- Pairing suggestion -->
+          <div class="pairing-card" id="modalPairingCard" hidden>
+            <div>
+              <span class="pairing-kicker">Chef's Pairing</span>
+              <strong id="modalPairingName"></strong>
+            </div>
+            <button class="btn btn-ghost btn-sm" id="modalPairingBtn" type="button">View →</button>
+          </div>
+
+          <!-- Sticky Add Row -->
+          <div class="modal-action-bar">
+            <div class="qty-stepper" aria-label="Quantity">
+              <button type="button" id="modalQtyDec" aria-label="Decrease quantity">−</button>
+              <span id="modalQtyVal">1</span>
+              <button type="button" id="modalQtyInc" aria-label="Increase quantity">+</button>
+            </div>
+            <button class="btn btn-primary modal-add-btn" id="modalAddBtn" type="button">
+              Add to Tray · <span id="modalAddTotal">$0</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tasting Tray Slide-over Drawer -->
+  <div class="drawer-backdrop" id="trayBackdrop" hidden>
+    <aside class="tray-drawer" role="dialog" aria-modal="true" aria-labelledby="trayTitle" id="trayDrawer">
+      <div class="drawer-header">
+        <div>
+          <p class="section-kicker">Your Selection</p>
+          <h3 id="trayTitle">Tasting Tray</h3>
+        </div>
+        <button class="icon-close" id="closeTrayBtn" type="button" aria-label="Close tasting tray">&times;</button>
+      </div>
+
+      <div class="service-toggle" role="group" aria-label="Dining preference">
+        <button class="service-btn is-active" type="button" data-service="dine-in" aria-pressed="true">Dine-In Table</button>
+        <button class="service-btn" type="button" data-service="takeaway" aria-pressed="false">Takeaway</button>
+      </div>
+
+      <div class="drawer-body" id="trayItems">
+        <!-- Populated by JS -->
+      </div>
+
+      <div class="drawer-empty" id="trayEmpty">
+        <div class="empty-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+            <path d="M3 6h18" />
+            <path d="M16 10a4 4 0 0 1-8 0" />
+          </svg>
+        </div>
+        <p><strong>Your tray is empty</strong></p>
+        <p class="muted">Tap any dish or press “+ Add” to start curating your meal.</p>
+      </div>
+
+      <div class="drawer-confirmation" id="trayConfirmation" hidden>
+        <div class="confirm-check" aria-hidden="true">✓</div>
+        <h4>Order request sent to the kitchen</h4>
+        <p id="confirmSummary"></p>
+        <span class="ticket-pill" id="confirmTicket"></span>
+        <button class="btn btn-ghost btn-sm" id="newOrderBtn" type="button">Start another tray</button>
+      </div>
+
+      <div class="drawer-footer" id="trayFooter">
+        <div class="totals-list">
+          <div><span>Subtotal</span><span id="traySubtotal">$0.00</span></div>
+          <div><span>Estimated Tax (8%)</span><span id="trayTax">$0.00</span></div>
+          <div class="total-grand"><span>Estimated Total</span><span id="trayTotal">$0.00</span></div>
+        </div>
+        <button class="btn btn-primary btn-block" id="placeOrderBtn" type="button">
+          Send Order Request
+        </button>
+        <button class="clear-tray-link" id="clearTrayBtn" type="button">Clear tray</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Table Reservation Modal -->
+  <div class="modal-backdrop" id="reserveModalBackdrop" hidden>
+    <div class="reserve-modal" role="dialog" aria-modal="true" aria-labelledby="reserveTitle">
+      <button class="icon-close modal-close" id="closeReserveBtn" type="button" aria-label="Close reservation dialog">&times;</button>
+      <p class="section-kicker">Reservations</p>
+      <h3 id="reserveTitle">Reserve a table</h3>
+      <form id="reserveForm" class="reserve-form">
+        <div class="form-row-2">
+          <label>
+            <span>Date</span>
+            <input type="date" id="resDate" required />
+          </label>
+          <label>
+            <span>Time</span>
+            <select id="resTime" required>
+              <option value="17:30">5:30 PM</option>
+              <option value="18:30">6:30 PM</option>
+              <option value="19:15" selected>7:15 PM</option>
+              <option value="20:00">8:00 PM</option>
+              <option value="20:45">8:45 PM</option>
+              <option value="21:30">9:30 PM</option>
+            </select>
+          </label>
+        </div>
+        <div class="form-row-2">
+          <label>
+            <span>Guests</span>
+            <select id="resGuests">
+              <option value="1">1 Guest</option>
+              <option value="2" selected>2 Guests</option>
+              <option value="3">3 Guests</option>
+              <option value="4">4 Guests</option>
+              <option value="6">6 Guests</option>
+              <option value="8">8 Guests</option>
+            </select>
+          </label>
+          <label>
+            <span>Seating</span>
+            <select id="resSeating">
+              <option value="Dining Room">Dining Room</option>
+              <option value="Hearth Counter">Hearth Counter</option>
+              <option value="Courtyard Patio">Courtyard Patio</option>
+            </select>
+          </label>
+        </div>
+        <label>
+          <span>Your Name</span>
+          <input type="text" id="resName" placeholder="Full name" required />
+        </label>
+        <button class="btn btn-primary btn-block" type="submit">Confirm Table Request</button>
+      </form>
+      <div class="reserve-success" id="reserveSuccess" hidden>
+        <div class="confirm-check" aria-hidden="true">✓</div>
+        <h4>We've saved your spot</h4>
+        <p id="reserveSuccessText"></p>
+        <button class="btn btn-ghost btn-sm" id="reserveDoneBtn" type="button">Back to menu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Floating Mobile Tray Pill -->
+  <button class="floating-tray-pill" id="floatingTrayPill" type="button" hidden>
+    <span id="floatingTrayCount">0 items</span>
+    <strong>View Tray · <span id="floatingTrayTotal">$0.00</span></strong>
+  </button>
+
+  <script src="script.js?v=2"></script>
+</body>
+</html>
